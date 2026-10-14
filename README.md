@@ -294,3 +294,41 @@ The Cal AI story
 - Today I learned that a chatbot only answers, while an agent can take actions, but only with the tools you give it.
 - Today I learned that RAG gives an LLM your private data to read before it answers, and vector databases find that data by meaning, not exact keywords.
 - Today I learned that you don't need the most expensive model for everything. Use cheap models for simple tasks and save the top model for the hard ones.
+
+## October 9–10
+- Learned about Redis use cases: caching, distributed locking, idempotency, rate limiting, and background job processing.
+- Studied distributed locks, TTL expiration, heartbeat-based lock renewal, and fencing tokens.
+- Learned how Redis `SET NX EX` helps prevent duplicate operations.
+- Explored rate-limiting algorithms: Fixed Window, Sliding Window, Token Bucket, and Leaky Bucket.
+- Practiced Redis interview questions using real-world backend scenarios.
+
+## October 11
+- Learned about concurrency vs. parallelism in Node.js.
+- Studied how Node.js handles 1,000 concurrent API requests using asynchronous I/O.
+- Learned about the event loop, libuv, and how Node.js processes requests without blocking the main thread during asynchronous operations.
+- Practiced interview questions about Node.js concurrency and asynchronous execution.
+
+## October 12
+- Continued learning advanced RAG concepts and preparing for AI engineering interviews.
+- Studied vector embeddings, cosine similarity, Euclidean distance, and dot product.
+- Learned about Approximate Nearest Neighbor (ANN) search and HNSW indexing.
+- Explored the tradeoff between retrieval recall and search latency.
+- Revised hybrid search using dense retrieval, BM25, and Reciprocal Rank Fusion (RRF).
+- Practiced explaining RAG retrieval architecture using my arXiv research project.
+
+## October 13
+- Continued exploring AI engineering and backend concepts through interview preparation.
+- Learned about Quant Development and how backend engineering, Python, algorithms, and performance optimization overlap with quantitative finance.
+- Explored a learning roadmap for transitioning toward Quant Development.
+
+## October 14
+- Learned about JavaScript `flatMap()` and how it combines `map()` and `flat()`.
+- Compared `map()`, `flat()`, and `flatMap()` with practical examples.
+- Learned how `flatMap()` can transform, flatten, and filter array elements.
+- Practiced JavaScript interview questions involving nested arrays and flattening.
+- Studied the difference between LangChain and LangGraph for building LLM applications and agent workflows.
+
+## October 15
+- Revised JavaScript array methods, especially `flatMap()` and `flat()`.
+- Learned that `flatMap()` flattens only one level, while `flat()` supports configurable flattening depth.
+- Practiced understanding nested-array outputs and JavaScript interview questions.
