@@ -332,3 +332,21 @@ The Cal AI story
 - Revised JavaScript array methods, especially `flatMap()` and `flat()`.
 - Learned that `flatMap()` flattens only one level, while `flat()` supports configurable flattening depth.
 - Practiced understanding nested-array outputs and JavaScript interview questions.
+
+  ### October 16
+- Continued learning advanced RAG concepts using my arXiv Research RAG project.
+- Revised dense retrieval vs. sparse retrieval (BM25) and why hybrid search combines both approaches.
+- Studied Reciprocal Rank Fusion (RRF), including how it merges ranked results without directly combining similarity scores.
+- Learned why a cross-encoder reranker is needed after RRF to improve document relevance.
+- Compared bi-encoders and cross-encoders and explored their performance tradeoffs.
+- Learned the difference between relevance, faithfulness, and factual correctness in RAG systems.
+- Studied reranker confidence scores and why a high relevance score doesn't guarantee a factually correct answer.
+- Explored LLM-as-a-judge for evaluating generated answers and detecting unsupported claims.
+
+### October 17
+- Explored ChatGPT Codex vs. Claude Code, comparing their pricing, usage limits, and suitability for daily development.
+- Learned about controlling Codex coding sessions remotely using an iPhone while developing in VS Code on Windows.
+- Explored different Codex workflows, including the VS Code extension, terminal CLI, and GitHub-based workflows.
+- Worked on improving how I present my projects for remote Full-Stack and AI Engineering opportunities.
+- Updated my project portfolio details, including AI PR Reviewer, Writer's Heaven, and ResumeOS.
+- Reviewed project descriptions, GitHub repositories, and live demo links to better showcase my backend, full-stack, and AI development experience.
