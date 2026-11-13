@@ -399,3 +399,31 @@ The Cal AI story
 - Learned how search limits and reading budgets affect the repository context available to an AI reviewer.
 - Improved changed-file prioritization, reserved capacity for targeted reads, and continuation of truncated results.
 - Learned that improved source access and more candidate findings still require verification before claiming better review accuracy.
+
+### November 3
+- Revisited token-bucket rate limiting: tokens refill at a steady rate, while bucket capacity controls the allowed burst.
+- Distinguished a long-term average rate from a strict limit in every rolling minute. A token bucket can allow short bursts without exceeding its configured sustained rate.
+
+### November 4
+- Compared PostgreSQL `TRUNCATE` and `DELETE`: `TRUNCATE` clears a whole table without scanning each row, while `DELETE` can select rows with `WHERE`.
+- Noted the tradeoffs: `TRUNCATE` takes an exclusive table lock, has foreign-key restrictions, and fires `ON TRUNCATE` rather than `ON DELETE` triggers. PostgreSQL can roll it back inside a transaction.
+- Revised HTTP idempotency: repeating the same request should have the same intended effect as sending it once. `PUT` is idempotent by its defined semantics.
+- Clarified that idempotency concerns the intended server-side effect, not identical response bodies or status codes on every attempt.
+- Revisited concurrency versus parallelism: a single JavaScript thread can keep several asynchronous I/O operations in progress by yielding while it waits.
+- Corrected the distinction between concurrent work and sequential processing: ten blocking 20 ms tasks taking about 200 ms illustrates serial execution. Worker threads or processes can provide parallel CPU execution when hardware permits.
+- Reviewed AI-agent tool security: authentication identifies the caller, but authorization must also check ownership, tenant boundaries, and permitted actions on every tool request.
+- Clarified that a legitimate signed-in user's agent can still be redirected by prompt injection. Sensitive actions such as order cancellation need server-side policy checks and action-specific approval independent of model text.
+- Practiced debugging token-refresh failures: a successful refresh response does not prove the next API request uses the new access token.
+- Identified checks for stale authorization headers, frontend state, rotated refresh tokens, cookie scope, and concurrent refresh requests. A fixed logout interval is a clue, not proof of one root cause.
+
+### November 14
+- Studied how to answer the interview question "How do you chunk a 100-page document for RAG?" beyond just "500 tokens with overlap".
+- **Level 1 – Fixed size:** split every ~500 tokens with overlap. Good for quick tests, but it cuts ideas mid-thought and mixes topics, which weakens retrieval.
+- Learned why chunk size matters: ~100 tokens keeps meaning sharp but lacks context, while ~2,000 tokens adds context but blurs meaning. 200–800 tokens is usually the sweet spot; FAQs need smaller chunks, legal documents larger ones.
+- **Level 2 – Structure-aware:** split by headings first, then by paragraph if a section is too big, then by sentence. One chunk = one topic.
+- **Level 3 – Metadata:** attach document name, page, section, and year so a chunk like "Revenue went up 12%" stays meaningful, can be filtered, and every answer can be traced to its source.
+- **Level 4 – Parent-child:** search with small chunks (better matching), then send the larger parent section to the LLM (fuller context). Search small, answer big.
+- **Level 5 – Advanced:** semantic chunking starts a new chunk when the topic changes; proposition chunking uses an LLM to extract one fact per chunk. Very accurate but expensive, so reserve them for legal, finance, and medical work.
+- Learned how to evaluate chunking: build 50–100 test questions with known answers, run each strategy, and compare recall, MRR, precision, faithfulness, and relevance.
+
+**Key Takeaway:** The best chunking strategy is the one that wins on your own test data. Start simple, measure, and only go advanced when the numbers justify it.
