@@ -427,3 +427,12 @@ The Cal AI story
 - Learned how to evaluate chunking: build 50–100 test questions with known answers, run each strategy, and compare recall, MRR, precision, faithfulness, and relevance.
 
 **Key Takeaway:** The best chunking strategy is the one that wins on your own test data. Start simple, measure, and only go advanced when the numbers justify it.
+
+- Studied the system-design question "Design a RAG system over 10 million documents with citations for every claim, under 2 seconds."
+- Split the design into an offline ingestion path (parse → dedupe → semantic chunking → metadata → batch embed → ANN index) and a lean online query path (filter → hybrid search → rerank → answer + cite).
+- Gave every chunk stable IDs, tenant/ACL, version, source URL, and character offsets, so citations survive reindexing and the UI can highlight the exact source sentence.
+- Used hybrid retrieval: BM25 for exact terms (error codes, invoice numbers) plus dense vectors for meaning, merged with Reciprocal Rank Fusion.
+- Narrowed the funnel: 10M chunks → metadata filter (~1M) → hybrid retrieval (100 candidates) → reranker → 5–10 chunks sent to the LLM.
+- Kept latency under 2 s by filtering first, using ANN instead of brute force, bounding reranking, and caching hot queries and embeddings; the LLM answer takes most of the budget.
+
+**Key Takeaway:** Retrieve wide, rerank narrow, send only what matters. Clean ingestion, hybrid retrieval, bounded rerank, cited answers.
