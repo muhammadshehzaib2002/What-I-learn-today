@@ -436,3 +436,15 @@ The Cal AI story
 - Kept latency under 2 s by filtering first, using ANN instead of brute force, bounding reranking, and caching hot queries and embeddings; the LLM answer takes most of the budget.
 
 **Key Takeaway:** Retrieve wide, rerank narrow, send only what matters. Clean ingestion, hybrid retrieval, bounded rerank, cited answers.
+
+### November 16
+- Studied the interview question "Your RAG chatbot gives fluent but wrong answers. How do you debug it?"
+- Learned that "hallucination" is a symptom, not a diagnosis: a wrong answer comes from either the retrieval stage (did we fetch the right evidence?) or the generation stage (did we use it correctly?).
+- The first test: is the correct source passage in the top K retrieved chunks? If not, it's a retrieval problem; if yes, it's a generation problem. This needs labelled examples (question + the passage that should answer it).
+- Diagnosis grid: right passage + right answer = working; right passage + wrong answer = generation bug; missing passage + wrong answer = retrieval bug; missing passage + right answer = "lucky guess" from model memory, which is ungrounded, uncitable, and risky.
+- Retrieval checks: query rewriting dropping key terms, chunking that splits or buries the answer, embeddings that miss domain jargon, wrong tenant/date/version filters, and hybrid search (BM25 vs vector) weights.
+- Generation checks: prompt grounding ("answer only from context, cite chunk IDs, otherwise say you don't know"), key chunk lost in the middle, distractor near-miss chunks, and confident answers on weak evidence.
+- Example: the bot says 3 remote days when the policy now says 2. Cause A: a version filter excluded the 2026 policy (fix the filter). Cause B: both policies were retrieved but the model picked the older one listed first (fix ordering and conflict rules).
+- Built evals from real questions: collect (especially failures), label the source passage and expected answer, score retrieval with Recall@K, score answers for correctness and faithfulness, then fix one stage and re-run.
+
+**Key Takeaway:** Find the stage, fix the stage, measure the fix. Don't blame the LLM first; a structured approach beats random prompt tweaking.
