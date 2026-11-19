@@ -448,3 +448,40 @@ The Cal AI story
 - Built evals from real questions: collect (especially failures), label the source passage and expected answer, score retrieval with Recall@K, score answers for correctness and faithfulness, then fix one stage and re-run.
 
 **Key Takeaway:** Find the stage, fix the stage, measure the fix. Don't blame the LLM first; a structured approach beats random prompt tweaking.
+
+### November 17
+- Started the API design section: an API is a contract between a client and a system. It states which operations exist, what they accept and return, and how errors are reported, while hiding how they are implemented.
+- Learned the categories of API: public (open to any developer, usually with registration), private (internal to the company), and partner (shared with selected business partners).
+- Reviewed API design best practices:
+  - **Complete encapsulation:** expose nothing about the internal design, so the implementation can change without breaking clients.
+  - **Easy to use:** offer one obvious way to do each task, with descriptive names and simple, consistent operations.
+  - **Idempotent operations:** safe to retry after a network failure without causing a duplicate effect.
+  - **Pagination:** return large result sets in pages instead of one huge response.
+  - **Asynchronous operations:** for long-running work, accept the request immediately and let the client check progress or fetch the result later.
+  - **Explicit versioning:** keep old versions working while clients migrate, so breaking changes don't break existing users.
+- Took the API design quiz.
+
+**Key Takeaway:** Treat an API as a long-lived contract. Make it simple to use correctly, safe to retry, and able to evolve without breaking clients.
+
+### November 18
+- Studied RPC (Remote Procedure Call): a client calls a method on a remote server as if it were a local function call.
+- Learned the workflow: define the API in an Interface Description Language (IDL), then generate a client stub and a server stub from it. The stubs handle serialization, the network call, and deserialization.
+- Benefits: calling a remote service feels like calling local code; the client and server can be written in different languages; the shared definition gives a typed contract between them.
+- Drawbacks: the local-call illusion hides network failures. A remote call is slower, can time out, and can fail partway through, so callers must handle errors, use timeouts, and retry safely.
+- Learned when RPC fits best: backend-to-backend communication and APIs built around actions ("transfer funds", "send notification") rather than data resources.
+- Reviewed popular RPC frameworks: gRPC (Google, built on HTTP/2 and Protocol Buffers), Apache Thrift (originally from Facebook), and Java RMI (Java-only).
+
+**Key Takeaway:** RPC makes a remote call look local, but the network is still there. Design for latency, timeouts, and partial failure.
+
+### November 19
+- Studied REST (Representational State Transfer): an architectural style built around resources, not a protocol or a framework.
+- Learned the core ideas: each resource is identified by a URI, clients work with representations of it (usually JSON), and a uniform set of HTTP methods acts on it.
+- Learned why statelessness matters: every request carries everything the server needs, so any server instance can handle it. This makes horizontal scaling and load balancing simple.
+- Responses should state whether they can be cached, which lowers latency and server load.
+- Designed resources step by step: identify the entities, name them with nouns rather than verbs (`/users/123/orders`), organize them as collections and items in a hierarchy, then map operations to HTTP methods.
+- Mapped HTTP methods to actions: `GET` reads, `POST` creates, `PUT` replaces/updates, `DELETE` removes. `GET`, `PUT`, and `DELETE` are idempotent; `POST` is not.
+- Reported results with meaningful status codes (`200`, `201`, `400`, `404`, `500`) and paginated large collections.
+- Compared REST with RPC: REST suits resource-oriented public APIs that use standard HTTP features (caching, status codes); RPC suits action-oriented internal service-to-service calls.
+- Took the REST API quiz.
+
+**Key Takeaway:** In REST, think in resources and nouns, let HTTP methods supply the verbs, and keep requests stateless so the system can scale.
