@@ -416,6 +416,61 @@ The Cal AI story
 - Practiced debugging token-refresh failures: a successful refresh response does not prove the next API request uses the new access token.
 - Identified checks for stale authorization headers, frontend state, rotated refresh tokens, cookie scope, and concurrent refresh requests. A fixed logout interval is a clue, not proof of one root cause.
 
+### November 5
+- Started a software architecture course and downloaded the course workbook.
+- Learned that software architecture is a high-level description of a system's structure: its components and how they communicate to meet the requirements and constraints. Each component is a black box defined by its behavior and API.
+- Learned that system design starts from requirements, also called architectural drivers. There are three types: feature (functional) requirements, quality attributes (non-functional), and system constraints.
+- Studied why design is hard: requirements are often vague, the scope can be huge, and many designs can work. A wrong decision at this level is expensive to undo.
+- Learned a step-by-step process for gathering feature requirements: identify the actors, list their use cases, then expand each use case into a flow of events (for example, a sequence diagram).
+- Took the quizzes on requirement types and feature requirement gathering.
+
+### November 6
+- Studied quality attribute requirements: they describe how well the system works (performance, availability, scalability, and so on), not what it does.
+- Learned that quality attributes must be measurable and testable. They often conflict, so the architect picks the ones that matter most and accepts tradeoffs.
+- Studied system constraints, which are decisions already made for us:
+  - **Technical:** a required language, cloud vendor, hardware, or legacy system.
+  - **Business:** budget, deadlines, and third-party services.
+  - **Legal/regulatory:** rules such as GDPR or HIPAA.
+- Learned to treat real constraints as non-negotiable, avoid adding self-imposed ones, and keep an abstraction layer so a constraint like a vendor can be replaced later.
+- Took the quality attributes and system constraints quizzes.
+
+**Key Takeaway:** Good architecture starts with clear requirements. Know what the system must do, how well it must do it, and what you can't change.
+
+### November 7
+- Studied performance as a quality attribute.
+- Learned that **response time = processing time + waiting time**. Latency is the time a request spends waiting (in queues or on the network), and it should be included when measuring.
+- Learned about **throughput**: the amount of work done per unit of time (requests per second, or data per second).
+- Learned to measure response time as a distribution and to track percentiles (p50, p90, p99). The slowest requests (tail latency) often matter most to users.
+- Learned about the performance degradation point: the load where response time or throughput starts getting worse.
+- Took the performance quiz.
+
+**Key Takeaway:** Averages hide slow requests. Measure the full response time at the percentiles your users actually feel.
+
+### November 8
+- Studied availability: the fraction of time a system is up and usable.
+- Learned the formula: **availability = MTBF / (MTBF + MTTR)** (mean time between failures, mean time to recovery).
+- Learned the "nines": 99.9% allows about 8.76 hours of downtime a year, 99.99% about 52.6 minutes, and 99.999% about 5.26 minutes.
+- Learned that downtime costs user trust and revenue, and is unacceptable for mission-critical systems.
+- Took the availability quiz.
+
+### November 9
+- Studied fault tolerance: the system keeps working even when some of its components fail.
+- Learned the three sources of failure: human error, software bugs, and hardware failure.
+- Learned the three parts of fault tolerance:
+  - **Prevention:** remove single points of failure with redundancy and replication (active-active or active-passive), and retry failed operations.
+  - **Detection:** monitor health with health checks and heartbeats, keeping both false positives and false negatives low.
+  - **Recovery:** stop sending traffic to the failed instance, restart it, or roll back a bad deployment.
+
+**Key Takeaway:** Failures will happen. High availability comes from redundancy, fast detection, and fast recovery.
+
+### November 10
+- Studied SLA, SLO, and SLI:
+  - **SLA (Service Level Agreement):** a promise to users about service quality, usually with penalties such as refunds or service credits if it's broken.
+  - **SLO (Service Level Objective):** a single target inside the SLA, such as 99.9% availability or p99 response time under 200 ms.
+  - **SLI (Service Level Indicator):** the real value measured by monitoring, compared against the SLO.
+- Learned best practices: only set SLOs that users care about, keep the list short, set realistic targets, make external SLOs looser than internal ones, and have a recovery plan for when a target is missed.
+- Looked at real-world SLAs from cloud providers and their service-credit policies.
+
 ### November 14
 - Studied how to answer the interview question "How do you chunk a 100-page document for RAG?" beyond just "500 tokens with overlap".
 - **Level 1 – Fixed size:** split every ~500 tokens with overlap. Good for quick tests, but it cuts ideas mid-thought and mixes topics, which weakens retrieval.
@@ -485,3 +540,33 @@ The Cal AI story
 - Took the REST API quiz.
 
 **Key Takeaway:** In REST, think in resources and nouns, let HTTP methods supply the verbs, and keep requests stateless so the system can scale.
+
+### November 20
+- Started the section on the building blocks of large-scale systems, beginning with DNS, load balancing, and GSLB.
+- **DNS load balancing:** the DNS server returns a list of IP addresses in round-robin order. It's simple, but it doesn't check server health, it doesn't know each server's load, and clients cache the result until the TTL expires.
+- **Dedicated load balancers:** hardware or software load balancers do health checks and use smarter routing algorithms. **L4** balancers route by IP and port (transport layer); **L7** balancers route by HTTP content such as the path or headers (application layer).
+- **GSLB (Global Server Load Balancing):** combines DNS and load balancing across data centers. It sends users to the nearest or healthiest region and moves traffic away from a region that fails.
+- Reviewed common solutions: HAProxy and NGINX, plus cloud load balancers from AWS (ELB), Google Cloud, and Azure.
+
+**Key Takeaway:** DNS spreads traffic cheaply, load balancers spread it intelligently, and GSLB spreads it across the globe.
+
+### November 21
+- Studied message brokers. With synchronous calls, both services must be up at the same time, and the caller waits for the whole operation to finish.
+- Learned that a message broker sits between services as a queue, which allows asynchronous communication:
+  - Decouples the sender from the receiver, so either one can change or scale independently.
+  - Buffers traffic spikes, so the receiver can process messages at its own pace.
+  - Improves fault tolerance, because messages wait in the queue while a receiver is down.
+- Learned the two main patterns: **point-to-point** (each message goes to one consumer) and **publish/subscribe** (each message goes to every subscriber).
+- Noted the tradeoffs: extra latency, and no immediate response for the sender.
+- Reviewed solutions: Apache Kafka and RabbitMQ, plus cloud options such as Amazon SQS/SNS, Google Cloud Pub/Sub, and Azure Service Bus.
+
+**Key Takeaway:** Use a message broker when the sender doesn't need an immediate answer. It trades a little latency for decoupling, buffering, and resilience.
+
+### November 22
+- Studied the API Gateway: a single entry point in front of many backend services (for example, microservices).
+- Learned what it provides: it hides the internal service structure, routes each request to the correct service, and can combine results from several services into one response (API composition).
+- Learned the cross-cutting features it centralizes: authentication and authorization, TLS termination, rate limiting, caching, monitoring and logging, and protocol translation.
+- Noted the considerations: keep business logic out of it, replicate it so it isn't a single point of failure, and remember that it adds a network hop.
+- Reviewed solutions such as Kong, Apigee, Amazon API Gateway, and Azure API Management.
+
+**Key Takeaway:** An API Gateway gives clients one simple front door and handles cross-cutting concerns in one place, but it must stay thin and highly available.
