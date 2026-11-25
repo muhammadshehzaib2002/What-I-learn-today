@@ -570,3 +570,20 @@ The Cal AI story
 - Reviewed solutions such as Kong, Apigee, Amazon API Gateway, and Azure API Management.
 
 **Key Takeaway:** An API Gateway gives clients one simple front door and handles cross-cutting concerns in one place, but it must stay thin and highly available.
+
+### November 23
+- Learned about CDNs: edge servers near users cache content to cut latency and origin load.
+- **Push CDN:** we upload content to the CDN whenever it changes. Best for static content that rarely changes.
+- **Pull CDN:** the CDN fetches from the origin on the first request and caches it until the TTL expires. Easy to set up, but the first request is slower and content can be stale.
+
+### November 24
+- Read why Discord rewrote a Go service in Rust: Go's garbage collector scanned millions of cached objects every 2 minutes, causing latency spikes. Rust has no GC, so the spikes disappeared.
+
+**Key Takeaway:** It's not about raw speed, it's about tail latency.
+
+### November 25
+- AI Engineer Roadmap, Steps 1.2–1.5:
+  - A 7B model needs about 14 GB just to load (2 bytes per parameter), plus extra memory for the KV cache.
+  - Cosine similarity ignores vector length and compares only direction, which is why search usually uses it instead of the plain dot product.
+  - Attention gives the same word a different vector depending on context ("river bank" vs. "money bank"). Every token's scores are independent, so a GPU computes them in parallel, unlike sequential RNNs.
+  - Query, Key, Value: what a token is looking for, what it contains, and what information it hands over.
