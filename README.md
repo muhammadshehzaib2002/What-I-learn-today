@@ -587,3 +587,23 @@ The Cal AI story
   - Cosine similarity ignores vector length and compares only direction, which is why search usually uses it instead of the plain dot product.
   - Attention gives the same word a different vector depending on context ("river bank" vs. "money bank"). Every token's scores are independent, so a GPU computes them in parallel, unlike sequential RNNs.
   - Query, Key, Value: what a token is looking for, what it contains, and what information it hands over.
+
+### November 26
+- Session security: a session is server-side state per device, a token is only proof of it. Use short-lived access tokens, rotating refresh tokens and a `credential_version` checked on every request.
+- On password change keep the current device signed in; on forgot-password reset sign out everything.
+- Wrote AI system design questions: RAG over 10M docs with citations, debugging fluent-but-wrong RAG, an agent calling the wrong tool, why training is parallel but inference is one token at a time, RAG vs fine-tuning (GDPR deletion is impossible in weights).
+- Planned a Go and backend roadmap (Dec 2026 to Sep 2027): MiniRedis, KV store, container runtime, PaaS, multimodal RAG, sandboxed coding agent.
+
+### November 29 – December 1
+- LLM serving: prefill is compute-bound (sets TTFT), decode is memory-bound (sets TPOT), so batching users is cheap.
+- KV cache: only K and V are cached. Size = `2 × layers × KV heads × head size × bytes × tokens × users`.
+- Memory savers: GQA, quantization, PagedAttention. vLLM adds prefix caching, chunked prefill and speculative decoding.
+- Prompt caching: put fixed content first and changing content last. Revise prefix caching, I got it wrong.
+- Prompt engineering: build evals first (control, edge, boundary cases) to tell if a model behaves differently (fixable) or is less capable (not fixable). Use an honest role, no junk text, XML tags.
+
+### November 30
+- System design of a notification platform: upstream decides what happened, the notification system decides how to deliver.
+- Async delivery with Kafka, transactional outbox, fan-out and recipient resolver, separate pipelines per channel.
+- Retry with backoff, DLQ, idempotency and monitoring.
+
+**Key Takeaway:** Strongest area this week was LLM serving internals, then backend design (queues, outbox, idempotency, auth).
