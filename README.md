@@ -625,3 +625,21 @@ The Cal AI story
 - Object storage (Amazon S3, Google Cloud Storage, Azure Blob) keeps files in a flat namespace with metadata, scales almost without limit, and is cheap, but objects can't be edited in place.
 
 **Key Takeaway:** Pick storage by the shape of the data: relational for structured data that needs transactions, NoSQL for flexible high-scale access, and object storage for large files.
+
+### December 6
+- B-tree indexes keep keys sorted in fixed-size pages. When a page is full, the database splits it in two (a page split).
+- Sequential IDs always insert into the last page, so the index stays compact. Random IDs land anywhere, causing disk reads, splits everywhere, and half-empty pages.
+- Hot page: with sequential IDs every insert competes for the same last page. This only matters at very high write rates, or in distributed databases like Spanner, where random IDs spread the load.
+
+### December 7
+- Compared ID strategies: auto-increment (small, ordered, one central counter, guessable), UUIDv4 (no coordination, but random), UUIDv7 (timestamp first, so ordered), Snowflake (64-bit: time + machine ID + sequence), and ULID (26-character string that sorts as text).
+- Practiced "design a unique ID generator for a distributed system": clarify requirements, reject options with reasons, then go deep on Snowflake (clock drift, clocks moving backwards, sequence overflow).
+- Wrote a LinkedIn post about choosing primary keys.
+
+**Key Takeaway:** Time-ordered IDs append, random IDs scatter.
+
+### December 8
+- Started learning Kafka: producers write events to topics, and consumers read them at their own pace, so services don't depend on each other being up.
+- A topic is an append-only log split into partitions. Each event has an offset, which is unique only within its partition.
+- Events with the same key go to the same partition, and order is guaranteed only inside a partition.
+- Consumers commit offsets to resume after a crash. Delivery is at-least-once, so consumers must be idempotent.
