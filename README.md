@@ -607,3 +607,21 @@ The Cal AI story
 - Retry with backoff, DLQ, idempotency and monitoring.
 
 **Key Takeaway:** Strongest area this week was LLM serving internals, then backend design (queues, outbox, idempotency, auth).
+
+### December 2
+- Relational databases store data in tables with a fixed schema and support SQL joins.
+- ACID transactions: **Atomicity** (all or nothing), **Consistency** (rules are never broken), **Isolation** (concurrent transactions don't see each other's partial work), **Durability** (committed data survives a crash).
+
+### December 3
+- Non-relational databases trade the fixed schema and complex queries for flexibility and easier scaling.
+- Main types: key-value (Redis), document (MongoDB), and wide-column / graph databases, each fitting a different access pattern.
+
+### December 4
+- Database techniques: **indexing** speeds up reads by avoiding full table scans, at the cost of slower writes and more storage.
+- Took the quiz on improving database performance, availability, and scalability.
+
+### December 5
+- Scalable unstructured data storage: large files such as images and videos go into object storage or a distributed file system, not the database.
+- Object storage (Amazon S3, Google Cloud Storage, Azure Blob) keeps files in a flat namespace with metadata, scales almost without limit, and is cheap, but objects can't be edited in place.
+
+**Key Takeaway:** Pick storage by the shape of the data: relational for structured data that needs transactions, NoSQL for flexible high-scale access, and object storage for large files.
